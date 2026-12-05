@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERA AI PRO XAUUSD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e19;color:#e8eef8;
+ font-family:Arial,sans-serif;padding:15px
+}
+header{text-align:center;padding:18px 5px}
+h1{margin:0;color:#00e5a8;font-size:27px}
+header p{color:#9aabc2;font-size:12px}
+.card{
+ background:#111c2d;border:1px solid #26364c;
+ border-radius:13px;padding:15px;margin:12px 0
+}
+.title{color:#00e5a8;font-weight:bold;margin-bottom:13px}
+.status{
+ text-align:center;padding:20px;border-radius:12px;
+ background:#17263a;font-size:25px;font-weight:bold;
+ color:#ffc857
+}
+.small{font-size:12px;color:#91a2ba}
+input{
+ width:100%;padding:12px;margin:7px 0 13px;
+ background:#081321;color:white;border:1px solid #34465e;
+ border-radius:8px;font-size:16px
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#00c995;color:#06140f;font-size:16px;
+ font-weight:bold
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.value{font-size:20px;font-weight:bold;margin-top:5px}
+.buy{color:#00e5a8}
+.sell{color:#ff6075}
+.wait{color:#ffc857}
+#chart{height:420px;width:100%}
+footer{text-align:center;color:#718198;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VERA AI PRO</h1>
+<p>XAUUSD • AI TRADING DASHBOARD</p>
+<p>EMA + SIGNAL CHARGE | SCALPING M5</p>
+</header>
+
+<div class="card">
+ <div class="title">STATUS SISTEM</div>
+ <div class="status" id="signal">WAIT</div>
+ <p class="small" id="reason">Masukkan data untuk analisis.</p>
+</div>
+
+<div class="card">
+ <div class="title">GRAFIK XAUUSD M5</div>
+ <div id="chart"></div>
+ <div class="small">Grafik TradingView. Harga mengikuti feed penyedia data.</div>
+</div>
+
+<div class="card">
+ <div class="title">INPUT ANALISIS</div>
+
+ <label>Harga XAUUSD</label>
+ <input id="price" type="number" step="0.01" placeholder="Contoh: 4200.00">
+
+ <label>EMA 20</label>
+ <input id="ema20" type="number" step="0.01" placeholder="Masukkan EMA 20">
+
+ <label>EMA 50</label>
+ <input id="ema50" type="number" step="0.01" placeholder="Masukkan EMA 50">
+
+ <label>Signal Charge</label>
+ <input id="charge" type="number" step="0.01" placeholder="Contoh: 1.20 atau -1.20">
+
+ <button onclick="analyze()">ANALISIS BUY / SELL</button>
+</div>
+
+<div class="card">
+ <div class="title">HASIL ANALISIS</div>
+ <div class="grid">
+  <div>
+   <div class="small">ARAH TREND</div>
+   <div class="value" id="trend">-</div>
+  </div>
+  <div>
+   <div class="small">MOMENTUM</div>
+   <div class="value" id="momentum">-</div>
+  </div>
+  <div>
+   <div class="small">ENTRY</div>
+   <div class="value" id="entry">-</div>
+  </div>
+  <div>
+   <div class="small">STOP LOSS</div>
+   <div class="value" id="sl">-</div>
+  </div>
+  <div>
+   <div class="small">TAKE PROFIT</div>
+   <div class="value" id="tp">-</div>
+  </div>
+  <div>
+   <div class="small">TIMEFRAME</div>
+   <div class="value">M5</div>
+  </div>
+ </div>
+</div>
+
+<div class="card">
+ <div class="title">PENGATURAN RISIKO</div>
+ <label>Jarak Stop Loss (USD)</label>
+ <input id="slDist" type="number" value="5" min="0.01" step="0.1">
+
+ <label>Risk Reward (TP)</label>
+ <input id="rr" type="number" value="2" min="0.1" step="0.1">
+ <p class="small">SL dan TP dihitung berdasarkan jarak harga, bukan rekomendasi ukuran lot.</p>
+</div>
+
+<div class="card">
+ <div class="title">KETERANGAN SISTEM</div>
+ <p class="small">
+ VERA AI PRO versi 1.0<br><br>
+ Mesin analisis: EMA 20 + EMA 50 + Signal Charge.<br>
+ BUY: EMA 20 di atas EMA 50 dan Charge minimal +1.<br>
+ SELL: EMA 20 di bawah EMA 50 dan Charge maksimal -1.<br>
+ Selain kondisi tersebut: WAIT.<br><br>
+ Mode: Analisis sinyal saja. Belum terhubung ke eksekusi MT5.
+ </p>
+</div>
+
+<footer>
+VERA AI PRO XAUUSD<br>
+Trading Dashboard Version 1.0
+</footer>
+
+<script>
+function analyze(){
+ const price=Number(document.getElementById('price').value);
+ const e20=Number(document.getElementById('ema20').value);
+ const e50=Number(document.getElementById('ema50').value);
+ const charge=Number(document.getElementById('charge').value);
+ const slDist=Number(document.getElementById('slDist').value);
+ const rr=Number(document.getElementById('rr').value);
+
+ if(![price,e20,e50,charge,slDist,rr].every(Number.isFinite) ||
+ price<=0 || slDist<=0 || rr<=0 ||
+ !['price','ema20','ema50','charge'].every(
+ id=>document.getElementById(id).value.trim()!==""
+ )){
+  alert("Isi semua data dengan angka yang valid.");
+  return;
+ }
+
+ let signal="WAIT", trend="-", momentum="-";
+ let entry="-", sl="-", tp="-", reason="Kondisi belum memenuhi syarat.";
+
+ if(e20>e50) trend="BULLISH";
+ else if(e20<e50) trend="BEARISH";
+ else trend="SIDEWAYS";
+
+ if(charge>=1) momentum="KUAT BUY";
+ else if(charge<=-1) momentum="KUAT SELL";
+ else momentum="LEMAH";
+
+ if(e20>e50 && charge>=1){
+  signal="BUY";
+  entry=price;
+  sl=price-slDist;
+  tp=price+(slDist*rr);
+  reason="EMA bullish dan Signal Charge positif.";
+ }else if(e20<e50 && charge<=-1){
+  signal="SELL";
+  entry=price;
+  sl=price+slDist;
+  tp=price-(slDist*rr);
+  reason="EMA bearish dan Signal Charge negatif.";
+ }
+
+ const el=document.getElementById('signal');
+ el.textContent=signal;
+ el.className="status "+(signal==="BUY"?"buy":signal==="SELL"?"sell":"wait");
+
+ document.getElementById('reason').textContent=reason;
+ document.getElementById('trend').textContent=trend;
+ document.getElementById('momentum').textContent=momentum;
+
+ const fmt=x=>typeof x==="number"?x.toFixed(2):x;
+ document.getElementById('entry').textContent=fmt(entry);
+ document.getElementById('sl').textContent=fmt(sl);
+ document.getElementById('tp').textContent=fmt(tp);
+}
+</script>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({
+ "autosize":true,
+ "symbol":"OANDA:XAUUSD",
+ "interval":"5",
+ "timezone":"Asia/Jakarta",
+ "theme":"dark",
+ "style":"1",
+ "locale":"id",
+ "enable_publishing":false,
+ "allow_symbol_change":true,
+ "container_id":"chart"
+});
+</script>
+
+</body>
+</html>
