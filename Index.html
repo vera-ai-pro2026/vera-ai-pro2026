@@ -1,257 +1,57 @@
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08111f">
-<title>VERA AI PRO</title>
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fb"><title>VERA AI PRO — SNR AUTO</title>
 <style>
-:root{--bg:#08111f;--panel:#111e30;--line:#26364c;--text:#edf4ff;--muted:#91a3bb;--green:#00d69a;--red:#ff5874;--blue:#54a8ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 16px;background:#0d192a;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:23px;letter-spacing:1px}
-header p{margin:6px 0 0;color:var(--muted);font-size:12px}
-main{max-width:900px;margin:auto;padding:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}
-h2{font-size:15px;margin:0 0 13px}
-label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-select,input{width:100%;padding:12px;background:#091525;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:15px;outline:none}
-select:focus,input:focus{border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{min-width:0}
-button{width:100%;border:0;border-radius:9px;padding:14px;background:var(--blue);color:#06101c;font-weight:bold;font-size:15px;margin-top:13px}
-#chart{height:430px;overflow:hidden;border-radius:9px;background:#091525}
-.result{text-align:center;padding:18px 8px}
-#signal{font-size:30px;font-weight:bold;letter-spacing:1px}
-.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:#f4c45e}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.metric{background:#091525;padding:12px;border-radius:8px}
-.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.metric strong{font-size:16px;overflow-wrap:anywhere}
-.note{color:var(--muted);font-size:11px;line-height:1.6}
-.status{font-size:12px;color:var(--muted);margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-@media(max-width:420px){#chart{height:360px}.grid{gap:9px}.panel{padding:12px}}
-</style>
-</head>
-<body>
-<header>
-<h1>VERA AI PRO</h1>
-<p>TRADING ANALYSIS SYSTEM • XAUUSD & BTCUSD</p>
-</header>
-
-<main>
-<section class="panel">
-<h2>Market Settings</h2>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#182238;--muted:#68758b;--line:#e3eaf3;--blue:#2864df;--green:#07875e;--red:#d94355;--amber:#a96c12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:22px 15px;background:linear-gradient(120deg,#fff,#edf4ff);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto;padding:0 14px}h1{margin:0;font-size:23px}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.toolbar button,.toolbar select{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:700;color:var(--ink)}button.active{background:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0;box-shadow:0 7px 24px #24395b0c}
+h2{font-size:15px;margin:0 0 12px}.price{font-size:28px;font-weight:850}.muted{color:var(--muted)}.small{font-size:12px}.pill{font-size:11px;background:#edf3ff;color:#2858b8;padding:4px 8px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.stat,.level{background:#f6f8fb;padding:10px;border-radius:10px}.stat span,.level span{display:block;font-size:11px;color:var(--muted)}.stat b,.level b{font-size:14px}
+.signal{font-size:21px;font-weight:850;margin:4px 0}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--amber)}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status{margin:13px 0;padding:10px 12px;border-radius:10px;background:#edf4ff;color:#315b9d;font-size:12px}.status.ok{background:#eaf8f2;color:#08734f}.status.error{background:#fff0f1;color:#a42e3b}
+.chart{width:100%;height:420px;border:0;border-radius:10px;background:white}footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.chart{height:380px}.price{font-size:25px}}
+</style></head><body>
+<header><div class="wrap"><h1>VERA AI PRO <span style="color:#2864df">SNR AUTO</span></h1><p>Support & Resistance • Multi-timeframe • Data otomatis</p></div></header>
+<main class="wrap">
+<div class="toolbar">
+<button class="active" data-asset="XAUUSD">XAUUSD</button><button data-asset="BTCUSDT">BTCUSD</button>
+<select id="tf" aria-label="Timeframe"><option value="1m">M1</option><option value="5m" selected>M5</option><option value="15m">M15</option><option value="30m">M30</option><option value="1h">H1</option></select>
+<button id="refresh">Perbarui</button></div>
+<div id="status" class="status">Menghubungkan ke sumber data…</div>
 <div class="grid">
-<div class="field">
-<label>Instrumen</label>
-<select id="symbol">
-<option value="OANDA:XAUUSD">XAUUSD</option>
-<option value="BITSTAMP:BTCUSD">BTCUSD</option>
-</select>
+<section class="card"><h2 id="asset">XAUUSD</h2><div id="price" class="price">Memuat…</div><div id="time" class="muted small">Harga candle terakhir</div>
+<div class="stats"><div class="stat"><span>Trend EMA 9/21</span><b id="trend">—</b></div><div class="stat"><span>RSI 14</span><b id="rsi">—</b></div><div class="stat"><span>Timeframe</span><b id="tfv">M5</b></div><div class="stat"><span>Jumlah candle</span><b id="count">—</b></div></div></section>
+<section class="card"><h2>Keputusan VERA</h2><div id="signal" class="signal wait">MENUNGGU DATA</div><div id="reason" class="muted small">Analisis SNR, EMA, dan RSI.</div>
+<div class="stats"><div class="stat"><span>Entry acuan</span><b id="entry">—</b></div><div class="stat"><span>Stop loss acuan</span><b id="sl">—</b></div><div class="stat"><span>Target 1</span><b id="tp1">—</b></div><div class="stat"><span>Target 2</span><b id="tp2">—</b></div></div></section>
+<section class="card"><h2>Zona Support & Resistance</h2><div class="levels">
+<div class="level"><span>Resistance 2</span><b id="r2">—</b></div><div class="level"><span>Resistance 1</span><b id="r1">—</b></div>
+<div class="level"><span>Support 1</span><b id="s1">—</b></div><div class="level"><span>Support 2</span><b id="s2">—</b></div></div><p class="muted small">Zona dihitung otomatis dari swing high/low candle terbaru.</p></section>
+<section class="card"><h2>Ringkasan SNR</h2><div class="stat"><span>Posisi harga</span><b id="location">—</b></div><div class="stat" style="margin-top:8px"><span>Kekuatan kondisi</span><b id="strength">—</b></div><div class="stat" style="margin-top:8px"><span>Sumber data</span><b id="source">—</b></div></section>
 </div>
-<div class="field">
-<label>Timeframe</label>
-<select id="timeframe">
-<option value="1">M1</option>
-<option value="5" selected>M5</option>
-<option value="15">M15</option>
-<option value="30">M30</option>
-<option value="60">H1</option>
-</select>
-</div>
-</div>
-<div id="marketStatus" class="status">Grafik TradingView memuat...</div>
-</section>
-
-<section class="panel">
-<h2>TradingView Chart</h2>
-<div id="chart"></div>
-<p class="note">Grafik berasal dari TradingView. Harga pada grafik tidak otomatis masuk ke kolom analisis di bawah.</p>
-</section>
-
-<section class="panel">
-<h2>Input Analisis</h2>
-<div class="grid">
-<div class="field">
-<label>Harga saat ini</label>
-<input id="price" type="number" step="any" placeholder="Masukkan harga">
-</div>
-<div class="field">
-<label>EMA 20</label>
-<input id="ema20" type="number" step="any" placeholder="Nilai EMA 20">
-</div>
-<div class="field">
-<label>EMA 50</label>
-<input id="ema50" type="number" step="any" placeholder="Nilai EMA 50">
-</div>
-<div class="field">
-<label>Signal Charge</label>
-<input id="charge" type="number" step="any" placeholder="Contoh: 1.2 atau -1.2">
-</div>
-<div class="field">
-<label>Jarak Stop Loss</label>
-<input id="slDistance" type="number" step="any" value="3">
-</div>
-<div class="field">
-<label>Risk Reward</label>
-<select id="rr">
-<option value="1">1 : 1</option>
-<option value="1.5">1 : 1.5</option>
-<option value="2" selected>1 : 2</option>
-<option value="3">1 : 3</option>
-</select>
-</div>
-</div>
-<div style="margin-top:13px">
-<label><input id="trendFilter" type="checkbox" checked style="width:auto;margin-right:7px">Gunakan filter tren EMA</label>
-</div>
-<button id="analyze">ANALISIS SEKARANG</button>
-<p class="note">Masukkan nilai harga, EMA, dan Charge dari sumber analisis yang kamu gunakan. Charge positif minimal 1 untuk BUY dan negatif maksimal -1 untuk SELL.</p>
-</section>
-
-<section class="panel">
-<h2>VERA AI PRO Signal</h2>
-<div class="result">
-<div id="signal" class="wait">WAIT</div>
-<p id="reason" class="note">Masukkan data lalu tekan Analisis Sekarang.</p>
-</div>
-<div class="metrics">
-<div class="metric"><span>INSTRUMEN / TF</span><strong id="outMarket">XAUUSD / M5</strong></div>
-<div class="metric"><span>ENTRY</span><strong id="entry">—</strong></div>
-<div class="metric"><span>STOP LOSS</span><strong id="sl">—</strong></div>
-<div class="metric"><span>TAKE PROFIT</span><strong id="tp">—</strong></div>
-<div class="metric"><span>TREND EMA</span><strong id="trend">—</strong></div>
-<div class="metric"><span>SIGNAL CHARGE</span><strong id="outCharge">—</strong></div>
-</div>
-</section>
-
-<section class="panel">
-<h2>Informasi Sistem</h2>
-<p class="note">
-VERA AI PRO saat ini merupakan alat analisis berbasis input manual. Website ini belum menerima data harga atau indikator secara otomatis dari TradingView dan belum terhubung ke akun HFM MT5. Sinyal bukan jaminan keuntungan. Periksa spread, volatilitas, dan risiko sebelum mengambil keputusan trading.
-</p>
-</section>
+<section class="card" style="margin-top:12px"><h2>Grafik TradingView</h2><iframe id="chart" class="chart" title="Grafik TradingView" loading="lazy" src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&theme=light&style=1&timezone=Asia%2FJakarta&hidesidetoolbar=1&withdateranges=1&hideideas=1"></iframe><p class="muted small">Grafik TradingView terpisah dari feed perhitungan analisis di atas.</p></section>
+<footer>VERA AI PRO adalah alat bantu analisis, bukan penasihat keuangan atau eksekutor transaksi. Sinyal bukan jaminan profit. Verifikasi harga dan uji dahulu di akun demo. <b>XAU:</b> memakai Gold Futures (GC=F) sebagai proksi, bukan harga spot broker HFM. <b>BTC:</b> BTCUSDT Binance.</footer>
 </main>
-<footer>VERA AI PRO • Versi 1.0 • Signal Mode</footer>
-
 <script>
-const $ = id => document.getElementById(id);
-
-function loadChart(){
-  const symbol = $("symbol").value;
-  const interval = $("timeframe").value;
-  const box = $("chart");
-  box.innerHTML = "";
-  const container = document.createElement("div");
-  container.style.height = "100%";
-  container.style.width = "100%";
-  box.appendChild(container);
-
-  const script = document.createElement("script");
-  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  script.async = true;
-  script.innerHTML = JSON.stringify({
-    autosize:true,
-    symbol:symbol,
-    interval:interval,
-    timezone:"Asia/Jakarta",
-    theme:"dark",
-    style:"1",
-    locale:"id",
-    allow_symbol_change:false,
-    calendar:false,
-    support_host:"https://www.tradingview.com"
-  });
-  container.appendChild(script);
-
-  $("marketStatus").textContent = "Grafik: " + symbol + " • " + getTF();
-  $("outMarket").textContent = getSymbolName() + " / " + getTF();
-}
-
-function getTF(){
-  const map={"1":"M1","5":"M5","15":"M15","30":"M30","60":"H1"};
-  return map[$("timeframe").value];
-}
-function getSymbolName(){
-  return $("symbol").value.includes("XAU") ? "XAUUSD" : "BTCUSD";
-}
-function number(id){
-  const value = Number($(id).value);
-  return Number.isFinite(value) ? value : NaN;
-}
-function format(value){
-  return Number.isFinite(value) ? value.toLocaleString("en-US",{maximumFractionDigits:5}) : "—";
-}
-
-function analyze(){
-  const price=number("price");
-  const ema20=number("ema20");
-  const ema50=number("ema50");
-  const charge=number("charge");
-  const distance=number("slDistance");
-  const rr=number("rr");
-  const filter=$("trendFilter").checked;
-
-  $("outMarket").textContent=getSymbolName()+" / "+getTF();
-  $("outCharge").textContent=Number.isFinite(charge)?charge.toFixed(2):"—";
-
-  if(!Number.isFinite(price)||price<=0||
-     !Number.isFinite(ema20)||!Number.isFinite(ema50)||
-     !Number.isFinite(charge)||!Number.isFinite(distance)||distance<=0){
-    setResult("WAIT","Lengkapi semua input dengan angka yang valid.");
-    return;
-  }
-
-  const bullish=ema20>ema50;
-  const bearish=ema20<ema50;
-  $("trend").textContent=bullish?"BULLISH":bearish?"BEARISH":"SIDEWAYS";
-
-  let signal="WAIT";
-  let reason="Belum ada kondisi sinyal yang terpenuhi.";
-
-  if(charge>=1 && (!filter||bullish)){
-    signal="BUY";
-    reason="Charge positif memenuhi batas dan filter tren mendukung.";
-  }else if(charge<=-1 && (!filter||bearish)){
-    signal="SELL";
-    reason="Charge negatif memenuhi batas dan filter tren mendukung.";
-  }else if(filter && ((charge>=1&&!bullish)||(charge<=-1&&!bearish))){
-    reason="Charge memenuhi batas, tetapi tidak searah dengan filter tren EMA.";
-  }
-
-  if(signal==="WAIT"){
-    setResult(signal,reason);
-    return;
-  }
-
-  const stop=signal==="BUY"?price-distance:price+distance;
-  const target=signal==="BUY"?price+(distance*rr):price-(distance*rr);
-
-  $("entry").textContent=format(price);
-  $("sl").textContent=format(stop);
-  $("tp").textContent=format(target);
-  setResult(signal,reason);
-}
-
-function setResult(signal,reason){
-  $("signal").textContent=signal;
-  $("signal").className=signal.toLowerCase();
-  $("reason").textContent=reason;
-  if(signal==="WAIT"){
-    $("entry").textContent="—";
-    $("sl").textContent="—";
-    $("tp").textContent="—";
-  }
-}
-
-$("symbol").addEventListener("change",loadChart);
-$("timeframe").addEventListener("change",loadChart);
-$("analyze").addEventListener("click",analyze);
-loadChart();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let asset='XAUUSD';
+const tf={ '1m':['1m','1'],'5m':['5m','5'],'15m':['15m','15'],'30m':['30m','30'],'1h':['60m','60']};
+const num=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+function status(t,c=''){ $('status').className='status '+c;$('status').textContent=t; }
+function ema(a,n){let k=2/(n+1),o=[];a.forEach((v,i)=>o.push(i?v*k+o[i-1]*(1-k):v));return o;}
+function rsi(a){if(a.length<15)return 50;let g=0,l=0;for(let i=a.length-14;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d;}return l===0?100:100-100/(1+g/l);}
+function zones(d){let h=[],l=[],s=d.slice(-100);for(let i=2;i<s.length-2;i++){if(s[i].high>s[i-1].high&&s[i].high>s[i-2].high&&s[i].high>=s[i+1].high&&s[i].high>=s[i+2].high)h.push(s[i].high);if(s[i].low<s[i-1].low&&s[i].low<s[i-2].low&&s[i].low<=s[i+1].low&&s[i].low<=s[i+2].low)l.push(s[i].low);}let p=s.at(-1).close;let rh=h.filter(x=>x>p).sort((a,b)=>a-b),sl=l.filter(x=>x<p).sort((a,b)=>b-a),ah=s.map(x=>x.high).filter(x=>x>p).sort((a,b)=>a-b),al=s.map(x=>x.low).filter(x=>x<p).sort((a,b)=>b-a);return {r1:rh[0]??ah[0]??Math.max(...s.map(x=>x.high)),r2:rh[1]??ah[1]??Math.max(...s.map(x=>x.high)),s1:sl[0]??al[0]??Math.min(...s.map(x=>x.low)),s2:sl[1]??al[1]??Math.min(...s.map(x=>x.low))};}
+async function getBTC(i){let u=`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${i}&limit=180`;let r=await fetch(u);if(!r.ok)throw Error('Binance HTTP '+r.status);return (await r.json()).map(x=>({time:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4]}));}
+async function getGold(i){let end=Math.floor(Date.now()/1000),days=i==='1m'?6:i==='1h'?700:59,start=end-days*86400,u=`https://query1.finance.yahoo.com/v8/finance/chart/GC=F?period1=${start}&period2=${end}&interval=${i}`;let r=await fetch(u);if(!r.ok)throw Error('Yahoo Finance HTTP '+r.status);let j=await r.json(),z=j.chart?.result?.[0];if(!z)throw Error(j.chart?.error?.description||'Data GC=F kosong');let q=z.indicators.quote[0];return z.timestamp.map((t,k)=>({time:t*1000,open:q.open[k],high:q.high[k],low:q.low[k],close:q.close[k]})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));}
+function analyze(d){if(d.length<25)throw Error('Candle kurang dari 25. Pilih timeframe lain.');let c=d.map(x=>x.close),last=d.at(-1),p=last.close,e9=ema(c,9).at(-1),e21=ema(c,21).at(-1),rv=rsi(c),z=zones(d),tr=e9>e21?'BULLISH':e9<e21?'BEARISH':'NETRAL',range=Math.max(last.high-last.low,Math.abs(last.close-last.open),p*.0005),ns=Math.abs(p-z.s1)<=range*1.5,nr=Math.abs(z.r1-p)<=range*1.5;let sig='WAIT',why='Belum ada konfirmasi yang cukup.';if(ns&&tr==='BULLISH'&&rv>=40&&rv<=68&&last.close>=last.open){sig='BUY';why='Reaksi support + EMA bullish + RSI mendukung + candle naik.';}else if(nr&&tr==='BEARISH'&&rv>=32&&rv<=60&&last.close<=last.open){sig='SELL';why='Reaksi resistance + EMA bearish + RSI mendukung + candle turun.';}else if(p>z.r1&&tr==='BULLISH'&&rv<72){sig='BUY';why='Breakout resistance dengan EMA bullish.';}else if(p<z.s1&&tr==='BEARISH'&&rv>28){sig='SELL';why='Breakdown support dengan EMA bearish.';}let stop=sig==='BUY'?Math.min(z.s1,last.low)-range*.35:sig==='SELL'?Math.max(z.r1,last.high)+range*.35:null,risk=stop===null?null:Math.abs(p-stop);
+$('price').textContent=num(p);$('time').textContent='Candle terakhir: '+new Date(last.time).toLocaleString('id-ID');$('trend').textContent=tr;$('rsi').textContent=rv.toFixed(1);$('count').textContent=d.length;
+$('signal').textContent=sig==='WAIT'?'WAIT / TUNGGU':sig;$('signal').className='signal '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');$('reason').textContent=why;
+$('entry').textContent=num(p);$('sl').textContent=stop===null?'—':num(stop);$('tp1').textContent=risk===null?'—':num(sig==='BUY'?p+risk:p-risk);$('tp2').textContent=risk===null?'—':num(sig==='BUY'?p+2*risk:p-2*risk);
+['r1','r2','s1','s2'].forEach(k=>$(k).textContent=num(z[k]));$('location').textContent=ns?'Dekat support':nr?'Dekat resistance':p>z.r1?'Di atas resistance':'Di antara zona';$('strength').textContent=sig==='WAIT'?'Belum terkonfirmasi':(ns||nr?'Konfirmasi zona':'Momentum / breakout');$('source').textContent=asset==='BTCUSDT'?'Binance BTCUSDT':'Yahoo Finance GC=F';}
+async function load(){let selected=$('tf').value; $('asset').textContent=asset==='BTCUSDT'?'BTCUSD':'XAUUSD';$('tfv').textContent=selected.toUpperCase();status('Mengambil data candle '+asset+' '+selected.toUpperCase()+'…');try{let d=asset==='BTCUSDT'?await getBTC(selected):await getGold(tf[selected][0]);if(!d.length)throw Error('Tidak ada candle dari sumber data.');analyze(d);let symbol=asset==='BTCUSDT'?'BINANCE:BTCUSDT':'OANDA:XAUUSD';$('chart').src=`https://www.tradingview.com/widgetembed/?symbol=${encodeURIComponent(symbol)}&interval=${tf[selected][1]}&theme=light&style=1&timezone=Asia%2FJakarta&hidesidetoolbar=1&withdateranges=1&hideideas=1`;status('Data berhasil diperbarui. '+(asset==='BTCUSDT'?'Sumber Binance.':'Sumber GC=F (proksi Gold Futures).'),'ok');}catch(e){status('Gagal mengambil data: '+e.message+'. Coba buka lewat GitHub Pages, lalu tekan Perbarui.','error');$('signal').textContent='DATA ERROR';$('signal').className='signal wait';$('reason').textContent='Sinyal tidak dibuat jika candle gagal dimuat.';}}
+document.querySelectorAll('[data-asset]').forEach(b=>b.addEventListener('click',()=>{asset=b.dataset.asset;document.querySelectorAll('[data-asset]').forEach(x=>x.classList.toggle('active',x===b));load();}));
+$('tf').addEventListener('change',load);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
+</script></body></html>
