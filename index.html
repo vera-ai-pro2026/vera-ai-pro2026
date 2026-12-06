@@ -3,148 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08111f">
-<title>VERA AI PRO</title>
+<meta name="theme-color" content="#10233f">
+<title>VERA AI PRO — SNR Trading Terminal</title>
 <style>
-:root{--bg:#08111f;--panel:#111e30;--line:#26364c;--text:#edf4ff;--muted:#91a3bb;--green:#00d69a;--red:#ff5874;--blue:#54a8ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 16px;background:#0d192a;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:23px;letter-spacing:1px}
-header p{margin:6px 0 0;color:var(--muted);font-size:12px}
-main{max-width:900px;margin:auto;padding:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}
-h2{font-size:15px;margin:0 0 13px}
-label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-select,input{width:100%;padding:12px;background:#091525;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:15px;outline:none}
-select:focus,input:focus{border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{min-width:0}
-button{width:100%;border:0;border-radius:9px;padding:14px;background:var(--blue);color:#06101c;font-weight:bold;font-size:15px;margin-top:13px}
-#chart{height:430px;overflow:hidden;border-radius:9px;background:#091525}
-.result{text-align:center;padding:18px 8px}
-#signal{font-size:30px;font-weight:bold;letter-spacing:1px}
-.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:#f4c45e}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.metric{background:#091525;padding:12px;border-radius:8px}
-.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.metric strong{font-size:16px;overflow-wrap:anywhere}
-.note{color:var(--muted);font-size:11px;line-height:1.6}
-.status{font-size:12px;color:var(--muted);margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-@media(max-width:420px){#chart{height:360px}.grid{gap:9px}.panel{padding:12px}}
+:root{--navy:#10233f;--blue:#1d4ed8;--bg:#f3f6fb;--card:#fff;--line:#e2e8f0;--text:#17243a;--muted:#64748b;--green:#078653;--greenbg:#e8f7ef;--red:#d12d45;--redbg:#fff0f1;--amber:#a16207;--amberbg:#fff8e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800;letter-spacing:.5px}.sub{font-size:11px;color:#cbd5e1}
+.status{font-size:11px;border:1px solid #58708e;border-radius:20px;padding:5px 10px;color:#e2e8f0}
+main{max-width:1200px;margin:18px auto;padding:0 14px}
+.toolbar,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.toolbar{padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select,input{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:9px;background:white;color:var(--text);min-width:0}
+.toolbar select{min-width:110px}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:#e8eef8;color:var(--navy)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:14px}
+.card{padding:15px;margin-bottom:14px}.card h2{font-size:15px;margin:0 0 12px;color:var(--navy)}
+.chart-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chart-wrap{height:500px;overflow:hidden;border:1px solid var(--line);border-radius:9px}
+.chart-wrap iframe{width:100%;height:100%;border:0}
+.note{font-size:11px;color:var(--muted);margin-top:9px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field input,.field select{width:100%}
+.signal{border-radius:10px;padding:14px;margin-bottom:12px;background:var(--amberbg);border:1px solid #f3d58b}
+.signal .big{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--amber)}
+.signal.buy{background:var(--greenbg);border-color:#a7e2c3}.signal.buy .big{color:var(--green)}
+.signal.sell{background:var(--redbg);border-color:#ffc2ca}.signal.sell .big{color:var(--red)}
+.signal p{margin:4px 0 0;color:#475569;font-size:12px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.metric{background:#f8fafc;border:1px solid var(--line);padding:9px;border-radius:8px}
+.metric span{display:block;color:var(--muted);font-size:10px}.metric strong{font-size:15px}
+.rule{font-size:12px;color:#475569;padding-left:17px;margin:7px 0}
+.footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 0 25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.chart-wrap{height:390px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr 1fr}.chart-wrap{height:340px}.brand{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
-<h1>VERA AI PRO</h1>
-<p>TRADING ANALYSIS SYSTEM • XAUUSD & BTCUSD</p>
+  <div><div class="brand">VERA AI PRO</div><div class="sub">SNR TRADING TERMINAL · SIGNAL CONFIRMATION</div></div>
+  <div class="status">MODE: SIGNAL ONLY · NO AUTO EXECUTION</div>
 </header>
 <main>
-<section class="panel">
-<h2>Market Settings</h2>
-<div class="grid">
-<div class="field">
-<label>Instrumen</label>
-<select id="symbol">
-<option value="OANDA:XAUUSD">XAUUSD</option>
-<option value="BITSTAMP:BTCUSD">BTCUSD</option>
-</select>
-</div>
-<div class="field">
-<label>Timeframe</label>
-<select id="timeframe">
-<option value="1">M1</option>
-<option value="5" selected>M5</option>
-<option value="15">M15</option>
-<option value="30">M30</option>
-<option value="60">H1</option>
-</select>
-</div>
-</div>
-<div id="marketStatus" class="status">Grafik TradingView memuat...</div>
-</section>
-<section class="panel">
-<h2>TradingView Chart</h2>
-<div id="chart"></div>
-<p class="note">Grafik berasal dari TradingView. Harga pada grafik tidak otomatis masuk ke kolom analisis di bawah.</p>
-</section>
-<section class="panel">
-<h2>Input Analisis</h2>
-<div class="grid">
-<div class="field"><label>Harga saat ini</label><input id="price" type="number" step="any" placeholder="Masukkan harga"></div>
-<div class="field"><label>EMA 20</label><input id="ema20" type="number" step="any" placeholder="Nilai EMA 20"></div>
-<div class="field"><label>EMA 50</label><input id="ema50" type="number" step="any" placeholder="Nilai EMA 50"></div>
-<div class="field"><label>Signal Charge</label><input id="charge" type="number" step="any" placeholder="Contoh: 1.2 atau -1.2"></div>
-<div class="field"><label>Jarak Stop Loss</label><input id="slDistance" type="number" step="any" value="3"></div>
-<div class="field"><label>Risk Reward</label><select id="rr"><option value="1">1 : 1</option><option value="1.5">1 : 1.5</option><option value="2" selected>1 : 2</option><option value="3">1 : 3</option></select></div>
-</div>
-<div style="margin-top:13px"><label><input id="trendFilter" type="checkbox" checked style="width:auto;margin-right:7px">Gunakan filter tren EMA</label></div>
-<button id="analyze">ANALISIS SEKARANG</button>
-<p class="note">Masukkan nilai harga, EMA, dan Charge dari sumber analisis yang kamu gunakan. Charge positif minimal 1 untuk BUY dan negatif maksimal -1 untuk SELL.</p>
-</section>
-<section class="panel">
-<h2>VERA AI PRO Signal</h2>
-<div class="result"><div id="signal" class="wait">WAIT</div><p id="reason" class="note">Masukkan data lalu tekan Analisis Sekarang.</p></div>
-<div class="metrics">
-<div class="metric"><span>INSTRUMEN / TF</span><strong id="outMarket">XAUUSD / M5</strong></div>
-<div class="metric"><span>ENTRY</span><strong id="entry">—</strong></div>
-<div class="metric"><span>STOP LOSS</span><strong id="sl">—</strong></div>
-<div class="metric"><span>TAKE PROFIT</span><strong id="tp">—</strong></div>
-<div class="metric"><span>TREND EMA</span><strong id="trend">—</strong></div>
-<div class="metric"><span>SIGNAL CHARGE</span><strong id="outCharge">—</strong></div>
-</div>
-</section>
-<section class="panel">
-<h2>Informasi Sistem</h2>
-<p class="note">VERA AI PRO saat ini merupakan alat analisis berbasis input manual. Website ini belum menerima data harga atau indikator secara otomatis dari TradingView dan belum terhubung ke akun HFM MT5. Sinyal bukan jaminan keuntungan. Periksa spread, volatilitas, dan risiko sebelum mengambil keputusan trading.</p>
-</section>
+  <section class="toolbar">
+    <label for="symbol">Aset</label>
+    <select id="symbol"><option value="OANDA:XAUUSD">XAUUSD</option><option value="BINANCE:BTCUSDT">BTCUSD / BTCUSDT</option></select>
+    <label for="tf">Timeframe</label>
+    <select id="tf"><option value="1">M1</option><option value="5" selected>M5</option><option value="15">M15</option><option value="30">M30</option><option value="60">H1</option></select>
+    <button id="refreshChart" type="button">Muat chart</button>
+    <span class="note">Chart dari TradingView</span>
+  </section>
+
+  <div class="layout">
+    <section>
+      <div class="card">
+        <div class="chart-head"><h2 style="margin:0">Live Market Chart</h2><span class="sub" style="color:#64748b">Tampilan chart eksternal</span></div>
+        <div class="chart-wrap"><iframe id="tvchart" title="TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&theme=light&style=1&timezone=Asia%2FJakarta&withdateranges=1&hideideas=1&studies=[]&locale=id" allowtransparency="true" scrolling="no"></iframe></div>
+        <div class="note">Harga dan candle pada chart tidak otomatis dibaca oleh kalkulator sinyal VERA. Masukkan harga serta level SNR secara manual dari chart atau platform broker Anda.</div>
+      </div>
+      <div class="card">
+        <h2>Aturan SNR VERA</h2>
+        <ul class="rule">
+          <li><b>BUY pantulan:</b> harga berada dekat support dan candle yang sudah tutup bullish.</li>
+          <li><b>SELL pantulan:</b> harga berada dekat resistance dan candle yang sudah tutup bearish.</li>
+          <li><b>BUY breakout:</b> harga menutup di atas resistance disertai candle bullish.</li>
+          <li><b>SELL breakdown:</b> harga menutup di bawah support disertai candle bearish.</li>
+          <li>Jika belum memenuhi kondisi, sinyal tetap WAIT.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Input Analisis SNR</h2>
+        <div class="fields">
+          <div class="field"><label for="price">Harga terakhir / close</label><input id="price" type="number" step="any" placeholder="Contoh: 2650.50"></div>
+          <div class="field"><label for="support">Support</label><input id="support" type="number" step="any" placeholder="Level support"></div>
+          <div class="field"><label for="resistance">Resistance</label><input id="resistance" type="number" step="any" placeholder="Level resistance"></div>
+          <div class="field"><label for="zone">Jarak zona (poin harga)</label><input id="zone" type="number" step="any" value="2"></div>
+          <div class="field"><label for="candle">Candle terakhir (sudah tutup)</label><select id="candle"><option value="bull">Bullish</option><option value="bear">Bearish</option><option value="none" selected>Belum jelas / doji</option></select></div>
+          <div class="field"><label for="rr">Risk : Reward</label><select id="rr"><option value="1.5">1 : 1.5</option><option value="2" selected>1 : 2</option><option value="3">1 : 3</option></select></div>
+          <div class="field"><label for="buffer">Buffer SL (poin harga)</label><input id="buffer" type="number" step="any" value="2"></div>
+          <div class="field"><label for="direction">Mode sinyal</label><select id="direction"><option value="both">BUY + SELL</option><option value="buy">BUY saja</option><option value="sell">SELL saja</option></select></div>
+        </div>
+        <button id="analyze" type="button" style="width:100%;margin-top:13px">ANALISIS SNR</button>
+        <div id="signal" class="signal" style="margin-top:13px">
+          <div class="big">WAIT</div><p>Isi harga, support, resistance, lalu tekan Analisis SNR.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>ENTRY</span><strong id="entry">—</strong></div>
+          <div class="metric"><span>STOP LOSS</span><strong id="sl">—</strong></div>
+          <div class="metric"><span>TAKE PROFIT</span><strong id="tp">—</strong></div>
+          <div class="metric"><span>TIMEFRAME</span><strong id="tfLabel">M5</strong></div>
+        </div>
+        <div id="reason" class="note">Belum ada analisis.</div>
+      </div>
+      <div class="card">
+        <h2>Catatan Sistem</h2>
+        <ul class="rule">
+          <li>Sinyal memakai input manual dan aturan Support &amp; Resistance sederhana.</li>
+          <li>Gunakan level dari timeframe yang sedang dipilih dan pastikan candle sudah close.</li>
+          <li>BTC chart memakai BTCUSDT Binance sebagai referensi; nilainya dapat berbeda dari BTCUSD broker.</li>
+          <li>XAUUSD pada chart memakai OANDA sebagai referensi; nilainya dapat berbeda dari kuotasi HFM MT5.</li>
+          <li>VERA belum terhubung ke feed harga broker, belum menghitung SNR otomatis, dan tidak membuka posisi trading.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="footer">VERA AI PRO · Gunakan manajemen risiko. Sinyal bukan jaminan hasil trading.</div>
 </main>
-<footer>VERA AI PRO • Versi 1.0 • Signal Mode</footer>
 <script>
 const $ = id => document.getElementById(id);
+function tfName(v){return v==="60"?"H1":"M"+v}
 function loadChart(){
-  const symbol=$("symbol").value, interval=$("timeframe").value, box=$("chart");
-  box.innerHTML="";
-  const container=document.createElement("div");
-  container.style.height="100%";container.style.width="100%";box.appendChild(container);
-  const script=document.createElement("script");
-  script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  script.async=true;
-  script.innerHTML=JSON.stringify({autosize:true,symbol:symbol,interval:interval,timezone:"Asia/Jakarta",theme:"dark",style:"1",locale:"id",allow_symbol_change:false,calendar:false,support_host:"https://www.tradingview.com"});
-  container.appendChild(script);
-  $("marketStatus").textContent="Grafik: "+symbol+" • "+getTF();
-  $("outMarket").textContent=getSymbolName()+" / "+getTF();
+  const symbol=$("symbol").value, interval=$("tf").value;
+  const url="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+"&interval="+interval+"&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&theme=light&style=1&timezone=Asia%2FJakarta&withdateranges=1&hideideas=1&locale=id";
+  $("tvchart").src=url;$("tfLabel").textContent=tfName(interval);
 }
-function getTF(){return {"1":"M1","5":"M5","15":"M15","30":"M30","60":"H1"}[$("timeframe").value]}
-function getSymbolName(){return $("symbol").value.includes("XAU")?"XAUUSD":"BTCUSD"}
-function number(id){const value=Number($(id).value);return Number.isFinite(value)?value:NaN}
-function format(value){return Number.isFinite(value)?value.toLocaleString("en-US",{maximumFractionDigits:5}):"—"}
-function analyze(){
-  const price=number("price"),ema20=number("ema20"),ema50=number("ema50"),charge=number("charge"),distance=number("slDistance"),rr=number("rr"),filter=$("trendFilter").checked;
-  $("outMarket").textContent=getSymbolName()+" / "+getTF();
-  $("outCharge").textContent=Number.isFinite(charge)?charge.toFixed(2):"—";
-  if(!Number.isFinite(price)||price<=0||!Number.isFinite(ema20)||!Number.isFinite(ema50)||!Number.isFinite(charge)||!Number.isFinite(distance)||distance<=0){
-    setResult("WAIT","Lengkapi semua input dengan angka yang valid.");return;
-  }
-  const bullish=ema20>ema50,bearish=ema20<ema50;
-  $("trend").textContent=bullish?"BULLISH":bearish?"BEARISH":"SIDEWAYS";
-  let signal="WAIT",reason="Belum ada kondisi sinyal yang terpenuhi.";
-  if(charge>=1&&(!filter||bullish)){signal="BUY";reason="Charge positif memenuhi batas dan filter tren mendukung."}
-  else if(charge<=-1&&(!filter||bearish)){signal="SELL";reason="Charge negatif memenuhi batas dan filter tren mendukung."}
-  else if(filter&&((charge>=1&&!bullish)||(charge<=-1&&!bearish))){reason="Charge memenuhi batas, tetapi tidak searah dengan filter tren EMA."}
-  if(signal==="WAIT"){setResult(signal,reason);return}
-  const stop=signal==="BUY"?price-distance:price+distance;
-  const target=signal==="BUY"?price+(distance*rr):price-(distance*rr);
-  $("entry").textContent=format(price);$("sl").textContent=format(stop);$("tp").textContent=format(target);
-  setResult(signal,reason);
-}
-function setResult(signal,reason){
-  $("signal").textContent=signal;$("signal").className=signal.toLowerCase();$("reason").textContent=reason;
-  if(signal==="WAIT"){$("entry").textContent="—";$("sl").textContent="—";$("tp").textContent="—"}
-}
+$("refreshChart").addEventListener("click",loadChart);
 $("symbol").addEventListener("change",loadChart);
-$("timeframe").addEventListener("change",loadChart);
+$("tf").addEventListener("change",loadChart);
+function fmt(n){if(!Number.isFinite(n))return "—";return n.toLocaleString("en-US",{maximumFractionDigits:5})}
+function analyze(){
+  const p=Number($("price").value), s=Number($("support").value), r=Number($("resistance").value);
+  const z=Math.max(0,Number($("zone").value)||0), b=Math.max(0,Number($("buffer").value)||0);
+  const rr=Number($("rr").value), candle=$("candle").value, mode=$("direction").value;
+  const panel=$("signal");let side="",why="";
+  ["entry","sl","tp"].forEach(id=>$(id).textContent="—");
+  if(![p,s,r].every(Number.isFinite)||$("price").value===""||$("support").value===""||$("resistance").value===""||s>=r){
+    panel.className="signal";panel.innerHTML='<div class="big">WAIT</div><p>Periksa input. Harga, support, resistance wajib diisi dan support harus di bawah resistance.</p>';
+    $("reason").textContent="Input belum valid.";return;
+  }
+  const nearS=Math.abs(p-s)<=z, nearR=Math.abs(p-r)<=z, breakout=p>r, breakdown=p<s;
+  if((mode==="both"||mode==="buy")&&breakout&&candle==="bull"){side="BUY";why="Breakout resistance terkonfirmasi candle bullish."}
+  else if((mode==="both"||mode==="sell")&&breakdown&&candle==="bear"){side="SELL";why="Breakdown support terkonfirmasi candle bearish."}
+  else if((mode==="both"||mode==="buy")&&nearS&&candle==="bull"){side="BUY";why="Harga dekat support dan candle bullish."}
+  else if((mode==="both"||mode==="sell")&&nearR&&candle==="bear"){side="SELL";why="Harga dekat resistance dan candle bearish."}
+  if(!side){
+    if(candle==="none")why="WAIT: candle belum memberikan konfirmasi arah.";
+    else if(nearS)why="WAIT: dekat support, tetapi belum ada konfirmasi bullish.";
+    else if(nearR)why="WAIT: dekat resistance, tetapi belum ada konfirmasi bearish.";
+    else if(breakout)why="WAIT: harga di atas resistance, tetapi candle belum bullish terkonfirmasi.";
+    else if(breakdown)why="WAIT: harga di bawah support, tetapi candle belum bearish terkonfirmasi.";
+    else why="WAIT: harga belum berada di zona support/resistance dan belum breakout.";
+  }
+  panel.className="signal"+(side==="BUY"?" buy":side==="SELL"?" sell":"");
+  panel.innerHTML='<div class="big">'+(side||"WAIT")+'</div><p>'+why+'</p>';
+  if(side==="BUY"){
+    const sl=s-b, risk=p-sl, tp=p+risk*rr;
+    $("entry").textContent=fmt(p);$("sl").textContent=fmt(sl);$("tp").textContent=fmt(tp);
+  }else if(side==="SELL"){
+    const sl=r+b, risk=sl-p, tp=p-risk*rr;
+    $("entry").textContent=fmt(p);$("sl").textContent=fmt(sl);$("tp").textContent=fmt(tp);
+  }
+  $("reason").textContent="Analisis menggunakan level yang Anda masukkan. Verifikasi kembali spread, volatilitas, dan struktur candle sebelum mengambil keputusan.";
+  $("tfLabel").textContent=tfName($("tf").value);
+}
 $("analyze").addEventListener("click",analyze);
 loadChart();
 </script>
