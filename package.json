@@ -1,0 +1,11 @@
+{
+  "name": "vera-ai-pro-market-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update:xauusd": "node scripts/update-gold-data.mjs"
+  },
+  "dependencies": {
+    "dukascopy-node": "latest"
+  }
+}
